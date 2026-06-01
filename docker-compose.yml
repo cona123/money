@@ -1,0 +1,19 @@
+version: '3.8'
+services:
+  stock-monitor:
+    build: .
+    image: stock-monitor:latest
+    container_name: stock-monitor
+    volumes:
+      - ./config:/app/config:ro       # 挂载本地配置（推荐）
+      - ./data:/app/data              # 数据持久化
+      - ./logs:/app/logs              # 日志持久化
+    environment:
+      - NO_PROXY=eastmoney.com,push2.eastmoney.com,push2his.eastmoney.com
+      # 若你希望在容器内通过环境变量传递 API Key，可在这里设置或在 config.yaml 中填写
+      # - AI_API_KEY=xxxx
+      # - TELEGRAM_BOT_TOKEN=xxxx
+      # - TELEGRAM_CHAT_ID=xxxx
+    restart: unless-stopped
+    # 默认以单次检查运行；改为调度模式在 command 中添加 --schedule
+    command: ["python", "-m", "src.main", "--schedule"]

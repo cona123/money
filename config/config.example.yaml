@@ -1,0 +1,44 @@
+# ============================================
+# 股票/ETF 监控系统 - 主配置
+# 复制此文件为 config.yaml 并填入真实值
+# ============================================
+
+# ⚠️ 要监控的股票/ETF请在 watchlist.yaml 中添加，不是在这里！
+# 详见 config/watchlist.yaml
+
+# ---------- 触发条件 ----------
+trigger:
+  # 市盈率低于历史 N% 分位时触发 (0~100)
+  pe_percentile_max: 20
+  # 股息率高于历史 N% 分位时触发 (0~100)
+  dividend_percentile_min: 80
+  # 是否启用 AI 分析
+  enable_ai: true
+
+# ---------- AI API 配置 ----------
+ai:
+  provider: "deepseek"       # deepseek / openai
+  api_key: "sk-your-api-key-here"
+  model: "deepseek-chat"     # deepseek-chat / gpt-4o-mini
+
+# ---------- Telegram 通知 ----------
+telegram:
+  bot_token: "123456789:ABCdefGHIjklMNOpqrsTUVwxyz"
+  chat_id: "123456789"
+
+# ---------- 调度配置 ----------
+schedule:
+  # daily: 每天指定时间运行
+  # interval: 每隔 N 分钟运行
+  mode: "daily"
+  # daily 模式下的运行时间 (24h格式)
+  time: ["09:35", "11:35", "13:05", "15:05"]
+  # interval 模式下的间隔分钟数
+  interval_minutes: 30
+
+# ---------- 通知配置 ----------
+notification:
+  notify_on_signal: true     # 满足条件时推送
+  daily_summary: false       # 每日汇总推送
+  # 同一股票同一信号 N 小时内不重复推送
+  cooldown_hours: 24
